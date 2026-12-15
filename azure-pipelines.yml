@@ -24,7 +24,18 @@ steps:
       pip install pytest
     displayName: 'Install Python dependencies'
 
-  # Execute automated tests
+ 
+  # Execute automated tests and generate JUnit report
   - script: |
-      python -m pytest -v
+      python -m pytest -v --junitxml=test-results.xml
     displayName: 'Run Flask application tests'
+
+  # Publish test results to Azure DevOps
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '**/test-results.xml'
+      failTaskOnFailedTests: true
+      testRunTitle: 'ABC Financial Services - Flask Tests'
+    condition: succeededOrFailed()
+
