@@ -1,0 +1,30 @@
+
+# Trigger the pipeline whenever code is pushed to main
+trigger:
+  - main
+
+# Use a Microsoft-hosted Ubuntu build agent
+pool:
+  vmImage: 'ubuntu-latest'
+
+# Pipeline execution steps
+steps:
+
+  # Select Python version
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+      addToPath: true
+    displayName: 'Set up Python 3.12'
+
+  # Install application dependencies
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+      pip install pytest
+    displayName: 'Install Python dependencies'
+
+  # Execute automated tests
+  - script: |
+      python -m pytest -v
+    displayName: 'Run Flask application tests'
