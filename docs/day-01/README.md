@@ -10,9 +10,9 @@
 
 ---
 
-## 1. What you built
+## 1. What I  built
 
-You created the first Continuous Integration (CI) workflow for a small Flask application representing a service used by ABC Financial Services.
+I created the first Continuous Integration (CI) workflow for a small Flask application representing a service used by ABC Financial Services.
 
 A CI pipeline automatically checks application code whenever a change is pushed to the configured branch. In this lab, Azure Pipelines retrieves the code from GitHub, prepares a Python environment, installs dependencies, runs automated tests, and publishes the test results.
 
